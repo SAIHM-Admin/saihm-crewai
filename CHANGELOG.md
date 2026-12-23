@@ -3,14 +3,15 @@
 ## 0.1.4
 
 - Require `saihm-adapters` 0.1.4 or later. The local copy of your memories on your device is now
-  encrypted under your key, also the one that an earlier release left there. A plan paid by card
-  or M-PESA is found by itself, with nothing to set.
+  encrypted under your key, including the one that an earlier release left there. A plan paid by
+  card or M-PESA is found by itself, with nothing to set.
 - Node.js 24.13.1 or later is needed. An older one raises `SaihmStartupError` with a message that
   says what to install. If other programs need the one you have, keep both and pass the full path
   of the new one as `node=`. If you must stay on Node.js 20 or 22 for now, keep
   `saihm-crewai==0.1.3` with `saihm-adapters==0.1.3`: that release writes its copy unencrypted,
-  so set `SAIHM_RECALL_CACHE=0` and delete `~/.saihm/recall.*`. Each recall there then reads all
-  your memories, from your allowance.
+  so set `SAIHM_RECALL_CACHE=0` and delete the copy that is already there,
+  `~/.saihm/recall.*.json`. Keep the files with `.sealed` in their name: your AI clients use them.
+  Each recall there then reads all your memories, from your allowance.
 
 ## 0.1.3
 
