@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4
+
+- Require `saihm-adapters` 0.1.4 or later. The local copy of your memories on your device is now
+  encrypted under your key, and the unencrypted copy that an earlier release left is removed. A
+  plan paid by card or M-PESA is found by itself, with nothing to set.
+- Node.js 24.13.1 or later is needed. An older one raises `SaihmStartupError` with a message that
+  says what to install. If you must stay on Node.js 20 or 22 for now, keep
+  `saihm-crewai==0.1.3` with `saihm-adapters==0.1.3`, set `SAIHM_RECALL_CACHE=0` and delete
+  `~/.saihm/recall.*`, because that release writes its copy unencrypted.
+
 ## 0.1.3
 
 - Require `saihm-adapters` 0.1.3 or later. With `mcp` 2.x installed, 0.1.2 passed a call the

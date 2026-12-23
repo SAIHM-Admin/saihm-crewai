@@ -19,15 +19,10 @@ memory can be erased for good.
 **Prefer to read?** [The SAIHM manual](https://saihm.net/manual) (PDF) is a decision-maker's guide to SAIHM.
 
 **Encrypted at rest, by default.** Every memory is encrypted on your own machine before it
-goes anywhere, and SAIHM stores only that ciphertext. Nobody else can read your memories —
-not the storage, not SAIHM. With your key in a key file, Python never reads the key. With
-the default free-join key file, the client also keeps a local copy of your memories, so
-recall is fast. That copy is not encrypted, and only your user account can read it. Setting
-`SAIHM_RECALL_CACHE=0` in every app that uses this key, MCP hosts included, stops new
-copies. A copy written earlier stays, and `delete` and `reset` on `SaihmStorageBackend` no
-longer update it. To remove it, delete `~/.saihm/recall.*`, or `recall.*` in `SAIHM_HOME` if
-you set it; with `SAIHM_RECALL_CACHE_PATH`, delete that file and its `.lock` and `.tmp.*`
-files too ([details](https://github.com/SAIHM-Admin/saihm-adapters#how-it-works)).
+goes anywhere, and SAIHM stores only that ciphertext. Neither the storage nor SAIHM can read
+your memories. With your key in a key file, Python never reads the key. The client also keeps
+a local copy of your memories, so recall is fast; that copy is encrypted under your key
+([details](https://github.com/SAIHM-Admin/saihm-adapters#how-it-works)).
 
 ## Start free — one command
 
@@ -45,7 +40,7 @@ has the details, including how to start without a GitHub account.
 ## Add SAIHM to your crew
 
 ```bash
-pip install saihm-crewai        # -> installs saihm-adapters[crewai]; needs CrewAI >= 1.15 and Node.js >= 20 on PATH
+pip install saihm-crewai        # -> installs saihm-adapters[crewai]; needs CrewAI >= 1.15 and Node.js >= 24.13.1 on PATH
 ```
 
 Register the backend once at start-up, then ask for SAIHM storage:
