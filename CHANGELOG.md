@@ -8,10 +8,9 @@
 - Node.js 24.13.1 or later is needed. An older one raises `SaihmStartupError` with a message that
   says what to install. If other programs need the one you have, keep both and pass the full path
   of the new one as `node=`. If you must stay on Node.js 20 or 22 for now, keep
-  `saihm-crewai==0.1.3` with `saihm-adapters==0.1.3`: that release writes its copy unencrypted,
-  so set `SAIHM_RECALL_CACHE=0` and delete the copy that is already there,
-  `~/.saihm/recall.*.json`. Keep the files with `.sealed` in their name: your AI clients use them.
-  Each recall there then reads all your memories, from your allowance.
+  `saihm-crewai==0.1.3` with `saihm-adapters==0.1.3`. Its copy of your memories is not encrypted;
+  to keep none, see *No copy on the device* in the
+  [saihm-adapters README](https://github.com/SAIHM-Admin/saihm-adapters#how-it-works).
 
 ## 0.1.3
 
